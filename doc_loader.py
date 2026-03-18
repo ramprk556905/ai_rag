@@ -1,4 +1,4 @@
-from langchain_community.document_loaders import Docx2txtLoader
+from langchain_community.document_loaders import PyPDFLoader
 
-loader = Docx2txtLoader('FedEx Medtronic BRD.docx')
+loader = PyPDFLoader('FedEx Medtronic BRD.pdf')
 documents = loader.load()

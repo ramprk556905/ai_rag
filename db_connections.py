@@ -11,4 +11,12 @@ collection.add(
     ids=[str(i) for i in range(len(chunks))]
 )
 
-
+def search(user_query):
+    query_embedding = embed(user_query)
+    results = collection.query(
+        query_embeddings=[query_embedding],
+        n_results=20
+    )
+    top_chunks = results['documents'][0][:5]
+    context = '\n\n'.join(top_chunks)
+    return context
